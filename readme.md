@@ -12,6 +12,8 @@ See `Freight_Rate_ML_Assessment.pdf` for the assessment instructions.
 
 ```bash
 python -m pip install -r requirements.txt
+python gsparra_freight_prediction.py
+python gsparra_freight_prediction.py --december_test True
 python score.py --predictions validation_predictions.csv --december-predictions data/december_chart_inputs.csv
 ```
 
