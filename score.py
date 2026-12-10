@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 from pathlib import Path
+import os
 
 import matplotlib
 
@@ -141,14 +142,14 @@ def main() -> None:
     parser.add_argument(
         "--december-predictions",
         required=True,
-        help="Completed data/december_chart_inputs.csv",
+        help="Completed december-chart-inputs.csv",
     )
     parser.add_argument("--output-dir", default="scorer_results")
     args = parser.parse_args()
-
-    validate_predictions(read_csv(Path(args.predictions), "predictions"))
+    
+    validate_predictions(read_csv(Path(os.getcwd() + '/data/' + args.predictions), "predictions"))
     print(Path(args.december_predictions))
-    december = validate_december(read_csv(Path(args.december_predictions), "December predictions"))
+    december = validate_december(read_csv(Path(os.getcwd() + '/data/'+ args.december_predictions), "December predictions"))
     output = Path(args.output_dir)
     output.mkdir(parents=True, exist_ok=True)
     chart = output / "candidate_december.png"
