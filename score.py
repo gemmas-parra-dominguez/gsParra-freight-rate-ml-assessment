@@ -147,6 +147,7 @@ def main() -> None:
     args = parser.parse_args()
 
     validate_predictions(read_csv(Path(args.predictions), "predictions"))
+    print(Path(args.december_predictions))
     december = validate_december(read_csv(Path(args.december_predictions), "December predictions"))
     output = Path(args.output_dir)
     output.mkdir(parents=True, exist_ok=True)
