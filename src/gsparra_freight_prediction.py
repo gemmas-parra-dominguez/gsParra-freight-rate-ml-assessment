@@ -37,14 +37,16 @@ def rf_model_training(x_train : pd.DataFrame, y_train : pd.DataFrame ) -> Random
     # RF model training
     return rf_model.fit(x_train, y_train)
 
-def data_preprocessing(input_data_frame: pd.DataFrame, features : list[str], december_flag : bool) -> pd.DataFrame:
+def data_preprocessing(input_data_frame: pd.DataFrame, features : list[str], december_flag : bool) -> pd.DataFrame:        
     # Shiping date information converted to numerical values
     input_data_frame['date'] = pd.to_datetime(input_data_frame['date'])
     input_data_frame['month'] = input_data_frame['date'].dt.month    
+    input_data_frame['weight'] = input_data_frame['weight'].fillna(input_data_frame['weight'].median())
 
     if december_flag:  
        return input_data_frame[features]
     else:  
+        input_data_frame['market_index'] = input_data_frame['market_index'].fillna(input_data_frame['market_index'].median())
         input_x = pd.get_dummies(input_data_frame[features], columns=['equipment'], drop_first=True)
         input_x['dist_Flatbed'] = input_x['distance'] * input_x['equipment_Flatbed']
         input_x['dist_Reefer'] = input_x['distance'] * input_x['equipment_Reefer']
